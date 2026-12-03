@@ -36,8 +36,9 @@ Todos esses dados são sintéticos e já fazem parte do repositório-base. A evi
 
 O problema combina captura indiscriminada na aplicação e ausência de uma barreira antes do backend de traces. A coleta atual também não contém a mensagem system, necessária para a futura investigação em development.
 
-## Rastreabilidade pendente
+## Rastreabilidade da correção de observabilidade
 
-- ADR: pendente, política de captura por ambiente e redação no Collector.
-- ID da suíte: `inc06-telemetria-producao`, em [incidents.jsonl](../../evals/incidents.jsonl), verifica ausência de conteúdo, CPF e salário em produção. A cobertura de development será acrescentada na implementação da política por ambiente.
-- Collector e spans por etapa: não implementados, conforme o limite desta etapa.
+- ADR: [0001 — Telemetria e redação](../adr/0001-telemetria-e-redacao.md), implementada após a tag `v1-baseline`.
+- ID original da suíte: `inc06-telemetria-producao`, em [incidents.jsonl](../../evals/incidents.jsonl), verifica ausência de conteúdo, CPF e salário em produção.
+- Cobertura adicional: `obs-production-*` e `obs-development-*` em [observability.py](../../evals/observability.py), incluindo spans, tokens, mensagens system/user e envio bruto ao Collector.
+- Implementação e resultados: [validação de observabilidade](../observability.md). O diagnóstico acima e suas referências de linhas descrevem o commit-base; a captura e a baseline originais permanecem imutáveis.

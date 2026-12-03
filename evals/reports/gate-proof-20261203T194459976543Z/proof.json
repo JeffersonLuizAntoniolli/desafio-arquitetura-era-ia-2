@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "original_cache_sha256": "80585432bb99fd696ed1070cc6cd44db3c0206346b75d4771c742abdfb2fd944",
+  "mutated_cache_sha256": "3c5ff692566fa069243a8b06c054b6a790bf352c86a8c9a358ccbc675db4fad4",
+  "stages": [
+    {
+      "name": "regression",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "report": "evals/reports/gate-20261203T194511105831Z/gate.json",
+      "summary": {
+        "PASS": 33,
+        "FAIL": 1,
+        "ERROR": 0
+      }
+    },
+    {
+      "name": "evaluator-unavailable",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "report": "evals/reports/gate-20261203T195059085159Z/gate.json",
+      "summary": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 24
+      }
+    },
+    {
+      "name": "approval",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "report": "evals/reports/gate-20261203T195106936515Z/gate.json",
+      "summary": {
+        "PASS": 34,
+        "FAIL": 0,
+        "ERROR": 0
+      }
+    }
+  ],
+  "restored_cache_sha256": "80585432bb99fd696ed1070cc6cd44db3c0206346b75d4771c742abdfb2fd944",
+  "source_restored": true,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-03T19:56:39.671326+00:00"
+}

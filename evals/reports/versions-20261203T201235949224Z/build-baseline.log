@@ -1,0 +1,297 @@
+ Image desafio12-versions-20261203t201235949224z-provider-fake Building 
+ Image desafio12-versions-20261203t201235949224z-hr-fake Building 
+ Image desafio12-versions-20261203t201235949224z-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.82kB done
+#1 DONE 0.0s
+
+#2 [provider-fake internal] load build definition from Dockerfile
+#2 transferring dockerfile: 489B done
+#2 DONE 0.0s
+
+#3 [app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 359B 0.0s done
+#3 DONE 0.0s
+
+#4 [hr-fake internal] load build definition from Dockerfile
+#4 transferring dockerfile: 489B done
+#4 DONE 0.0s
+
+#5 [hr-fake internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 1.0s
+
+#6 [app internal] load .dockerignore
+#6 transferring context: 58B done
+#6 DONE 0.0s
+
+#7 [hr-fake internal] load .dockerignore
+#7 transferring context: 67B done
+#7 DONE 0.0s
+
+#8 [provider-fake internal] load .dockerignore
+#8 transferring context: 67B done
+#8 DONE 0.0s
+
+#9 [app 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#9 DONE 0.0s
+
+#10 [hr-fake internal] load build context
+#10 transferring context: 123B done
+#10 DONE 0.0s
+
+#11 [app internal] load build context
+#11 transferring context: 35.60kB 0.0s done
+#11 DONE 0.0s
+
+#12 [hr-fake 3/6] COPY requirements.txt .
+#12 CACHED
+
+#13 [hr-fake 2/7] WORKDIR /srv
+#13 CACHED
+
+#14 [hr-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#14 CACHED
+
+#15 [hr-fake 5/6] COPY app ./app
+#15 CACHED
+
+#16 [provider-fake internal] load build context
+#16 transferring context: 16.05kB done
+#16 DONE 0.0s
+
+#17 [hr-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#17 CACHED
+
+#13 [app 2/7] WORKDIR /srv
+#13 CACHED
+
+#18 [provider-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#18 CACHED
+
+#19 [provider-fake 3/6] COPY requirements.txt .
+#19 CACHED
+
+#14 [hr-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#14 CACHED
+
+#20 [app 3/7] COPY requirements.txt .
+#20 DONE 0.1s
+
+#21 [provider-fake 5/6] COPY app ./app
+#21 DONE 0.1s
+
+#22 [hr-fake] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:0e83da66e226519c977061d523bfef9a80e9acf1f9bb66b4fdc70a420ad10f72 done
+#22 exporting config sha256:20a31fea204a1e9c09b8812f77bad0e6db8c9e8bd48ae79b97249926885dc1a7 done
+#22 exporting attestation manifest sha256:0074bd85db5e7825ff914a5cce1eedcf27cbdf130c5684a8693f4875f5aadc7b 0.0s done
+#22 exporting manifest list sha256:b499024eb80928d3171789d3a1b72cb5d70420e5b6c1550fde2d5e9639a9577a 0.0s done
+#22 naming to docker.io/library/desafio12-versions-20261203t201235949224z-hr-fake:latest
+#22 naming to docker.io/library/desafio12-versions-20261203t201235949224z-hr-fake:latest done
+#22 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-hr-fake:latest 0.0s done
+#22 DONE 0.2s
+
+#23 [hr-fake] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [provider-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#24 DONE 0.8s
+
+#25 [app 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#25 ...
+
+#26 [provider-fake] exporting to image
+#26 exporting layers 0.1s done
+#26 exporting manifest sha256:1fd2f7d65450e99e11c38d80648bf2feeb7a3988179eddb10060a90cd2b45c90 0.0s done
+#26 exporting config sha256:1abe9f06b9512c1e7facafaf9eb552cc6739bf2891a71501b84c5e8b22a90501 0.0s done
+#26 exporting attestation manifest sha256:aa8541fb48ccca4b31f4cf0d23122a12147b139cf54d639fd676e79659b51858 0.0s done
+#26 exporting manifest list sha256:3312e1e9b42a4f7551e246b6d3e8d822a743173764ba665c2514eee49b2a5bc4 0.0s done
+#26 naming to docker.io/library/desafio12-versions-20261203t201235949224z-provider-fake:latest done
+#26 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-provider-fake:latest 0.0s done
+#26 DONE 0.4s
+
+#27 [provider-fake] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#25 [app 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#25 3.059 Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+#25 3.135   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#25 3.197 Collecting uvicorn==0.34.0 (from -r requirements.txt (line 2))
+#25 3.218   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+#25 3.256 Collecting httpx==0.28.1 (from -r requirements.txt (line 3))
+#25 3.277   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#25 3.316 Collecting psycopg==3.2.9 (from psycopg[binary]==3.2.9->-r requirements.txt (line 4))
+#25 3.337   Downloading psycopg-3.2.9-py3-none-any.whl.metadata (4.5 kB)
+#25 3.379 Collecting opentelemetry-sdk==1.36.0 (from -r requirements.txt (line 5))
+#25 3.400   Downloading opentelemetry_sdk-1.36.0-py3-none-any.whl.metadata (1.5 kB)
+#25 3.433 Collecting opentelemetry-exporter-otlp-proto-http==1.36.0 (from -r requirements.txt (line 6))
+#25 3.457   Downloading opentelemetry_exporter_otlp_proto_http-1.36.0-py3-none-any.whl.metadata (2.3 kB)
+#25 3.509 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#25 3.529   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#25 3.760 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#25 3.781   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#25 3.854 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#25 3.875   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#25 3.910 Collecting click>=7.0 (from uvicorn==0.34.0->-r requirements.txt (line 2))
+#25 3.931   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#25 3.956 Collecting h11>=0.8 (from uvicorn==0.34.0->-r requirements.txt (line 2))
+#25 3.977   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#25 4.012 Collecting anyio (from httpx==0.28.1->-r requirements.txt (line 3))
+#25 4.030   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#25 4.065 Collecting certifi (from httpx==0.28.1->-r requirements.txt (line 3))
+#25 4.086   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#25 4.120 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements.txt (line 3))
+#25 4.140   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#25 4.171 Collecting idna (from httpx==0.28.1->-r requirements.txt (line 3))
+#25 4.191   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#25 4.236 Collecting opentelemetry-api==1.36.0 (from opentelemetry-sdk==1.36.0->-r requirements.txt (line 5))
+#25 4.256   Downloading opentelemetry_api-1.36.0-py3-none-any.whl.metadata (1.5 kB)
+#25 4.293 Collecting opentelemetry-semantic-conventions==0.57b0 (from opentelemetry-sdk==1.36.0->-r requirements.txt (line 5))
+#25 4.316   Downloading opentelemetry_semantic_conventions-0.57b0-py3-none-any.whl.metadata (2.4 kB)
+#25 4.363 Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 4.383   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#25 4.424 Collecting opentelemetry-exporter-otlp-proto-common==1.36.0 (from opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 4.445   Downloading opentelemetry_exporter_otlp_proto_common-1.36.0-py3-none-any.whl.metadata (1.8 kB)
+#25 4.479 Collecting opentelemetry-proto==1.36.0 (from opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 4.500   Downloading opentelemetry_proto-1.36.0-py3-none-any.whl.metadata (2.3 kB)
+#25 4.557 Collecting requests~=2.7 (from opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 4.578   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#25 4.792 Collecting psycopg-binary==3.2.9 (from psycopg[binary]==3.2.9->-r requirements.txt (line 4))
+#25 4.813   Downloading psycopg_binary-3.2.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+#25 4.865 Collecting importlib-metadata<8.8.0,>=6.0 (from opentelemetry-api==1.36.0->opentelemetry-sdk==1.36.0->-r requirements.txt (line 5))
+#25 4.885   Downloading importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+#25 5.114 Collecting protobuf<7.0,>=5.0 (from opentelemetry-proto==1.36.0->opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 5.135   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+#25 5.181 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#25 5.202   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#25 6.127 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#25 6.147   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#25 6.177 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#25 6.198   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#25 6.403 Collecting charset_normalizer<4,>=2 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 6.424   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#25 6.474 Collecting urllib3<3,>=1.26 (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.36.0->-r requirements.txt (line 6))
+#25 6.494   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#25 6.556 Collecting zipp>=3.20 (from importlib-metadata<8.8.0,>=6.0->opentelemetry-api==1.36.0->opentelemetry-sdk==1.36.0->-r requirements.txt (line 5))
+#25 6.576   Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+#25 6.610 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#25 6.635 Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+#25 6.658 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#25 6.683 Downloading psycopg-3.2.9-py3-none-any.whl (202 kB)
+#25 6.781 Downloading opentelemetry_sdk-1.36.0-py3-none-any.whl (119 kB)
+#25 6.809 Downloading opentelemetry_exporter_otlp_proto_http-1.36.0-py3-none-any.whl (18 kB)
+#25 6.829 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#25 6.853 Downloading opentelemetry_api-1.36.0-py3-none-any.whl (65 kB)
+#25 6.879 Downloading opentelemetry_exporter_otlp_proto_common-1.36.0-py3-none-any.whl (18 kB)
+#25 6.899 Downloading opentelemetry_proto-1.36.0-py3-none-any.whl (72 kB)
+#25 6.925 Downloading opentelemetry_semantic_conventions-0.57b0-py3-none-any.whl (201 kB)
+#25 7.055 Downloading psycopg_binary-3.2.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.4 MB)
+#25 7.498    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 10.2 MB/s eta 0:00:00
+#25 7.517 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#25 7.549 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#25 7.594 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#25 7.615 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#25 7.678 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#25 7.885    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 11.1 MB/s eta 0:00:00
+#25 7.906 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#25 7.929 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#25 7.959 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#25 7.984 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#25 8.010 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#25 8.038 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#25 8.064 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#25 8.085 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#25 8.130 Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+#25 8.151 Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+#25 8.200 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#25 8.220 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#25 8.250 Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+#25 8.358 Installing collected packages: zipp, urllib3, typing-extensions, psycopg-binary, protobuf, idna, h11, click, charset_normalizer, certifi, annotated-types, uvicorn, typing-inspection, requests, pydantic-core, psycopg, opentelemetry-proto, importlib-metadata, httpcore, googleapis-common-protos, anyio, starlette, pydantic, opentelemetry-exporter-otlp-proto-common, opentelemetry-api, httpx, opentelemetry-semantic-conventions, fastapi, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http
+#25 10.71 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.115.6 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 importlib-metadata-8.7.1 opentelemetry-api-1.36.0 opentelemetry-exporter-otlp-proto-common-1.36.0 opentelemetry-exporter-otlp-proto-http-1.36.0 opentelemetry-proto-1.36.0 opentelemetry-sdk-1.36.0 opentelemetry-semantic-conventions-0.57b0 protobuf-6.33.6 psycopg-3.2.9 psycopg-binary-3.2.9 pydantic-2.14.4 pydantic-core-2.50.5 requests-2.34.2 starlette-0.41.3 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.34.0 zipp-4.1.2
+#25 10.71 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#25 10.84 
+#25 10.84 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#25 10.84 [notice] To update, run: pip install --upgrade pip
+#25 DONE 11.3s
+
+#28 [app 5/7] COPY assistant ./assistant
+#28 DONE 0.1s
+
+#29 [app 6/7] COPY knowledge_base ./knowledge_base
+#29 DONE 0.0s
+
+#30 [app 7/7] RUN useradd --uid 10001 --no-create-home app
+#30 DONE 0.3s
+
+#31 [app] exporting to image
+#31 exporting layers
+#31 exporting layers 2.2s done
+#31 exporting manifest sha256:60e0bed1942ca5f22cdc06763adb90beea9e8c8238bc6ecf1ff93b34202e685d 0.0s done
+#31 exporting config sha256:5a25b370683ad629fd50bec0432f6207ec567d6933b37750299ed024b945cf39 0.0s done
+#31 exporting attestation manifest sha256:f98ff56fda80e6cd82b3f9cef4489ac14ec9fe0b06d73a6b4271933e236c9cb9 0.0s done
+#31 exporting manifest list sha256:fcb05d6f351db3de6ce40a692ae92b048845c9059b1bdbf32b096fffdb3a35dc 0.0s done
+#31 naming to docker.io/library/desafio12-versions-20261203t201235949224z-app:latest done
+#31 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-app:latest
+#31 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-app:latest 1.1s done
+#31 DONE 3.3s
+
+#32 [app] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image desafio12-versions-20261203t201235949224z-provider-fake Built 
+ Image desafio12-versions-20261203t201235949224z-hr-fake Built 
+ Image desafio12-versions-20261203t201235949224z-app Built 
+ Network desafio12-versions-20261203t201235949224z_default Creating 
+ Volume desafio12-versions-20261203t201235949224z_pgdata Creating 
+ Volume desafio12-versions-20261203t201235949224z_pgdata Created 
+ Network desafio12-versions-20261203t201235949224z_default Created 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Created 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Created 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Created 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Created 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Created 
+ Container desafio12-versions-20261203t201235949224z-app-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-app-1 Created 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Created 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Started 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Started 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Started 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Started 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Started 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-app-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Started 
+ Container desafio12-versions-20261203t201235949224z-app-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Started 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-app-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Healthy 

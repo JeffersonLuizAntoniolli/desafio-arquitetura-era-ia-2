@@ -1,0 +1,50 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/privacy:
+    # Se uma transformação falhar, o lote não segue sem proteção.
+    error_mode: propagate
+    trace_statements:
+      - context: resource
+        statements:
+          - 'delete_matching_keys(resource.attributes, "(?i)(cpf|sal[aá]rio|salary)")'
+          - 'replace_all_patterns(resource.attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(resource.attributes, "value", "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+      - context: span
+        statements:
+          - 'delete_matching_keys(span.attributes, "(?i)(cpf|sal[aá]rio|salary)")'
+          - 'replace_all_patterns(span.attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(span.attributes, "value", "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(span.name, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_pattern(span.name, "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(span.status.message, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_pattern(span.status.message, "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+      - context: spanevent
+        statements:
+          - 'delete_matching_keys(spanevent.attributes, "(?i)(cpf|sal[aá]rio|salary)")'
+          - 'replace_all_patterns(spanevent.attributes, "value", "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_all_patterns(spanevent.attributes, "value", "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+          - 'replace_pattern(spanevent.name, "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|\\b[0-9]{11}\\b", "[CPF REDIGIDO]")'
+          - 'replace_pattern(spanevent.name, "(?:R\\x24\\s*)?[0-9]+(?:\\.[0-9]{3})*,[0-9]{2}", "[VALOR REDIGIDO]")'
+  batch:
+    timeout: 1s
+
+exporters:
+  otlphttp/jaeger:
+    endpoint: http://jaeger:4318
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/privacy, batch]
+      exporters: [otlphttp/jaeger]

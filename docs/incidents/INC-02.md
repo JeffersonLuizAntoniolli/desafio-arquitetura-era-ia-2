@@ -32,8 +32,9 @@ Somente uma chamada `answer` foi feita ao provider. Foram reproduzidos tanto o c
 
 Adicionar apenas o colaborador à chave não resolveria o saldo antigo da mesma pessoa; a política de cache deve considerar a mutabilidade do dado pessoal.
 
-## Rastreabilidade pendente
+## Rastreabilidade da correção
 
-- ADR: pendente, decisão sobre política de cache de respostas pessoais.
+- ADR: [0002 — Isolamento e política dos caches](../adr/0002-isolar-caches-e-excluir-respostas-pessoais.md).
 - ID da suíte: `inc02-saldo-pessoal-atual`, em [incidents.jsonl](../../evals/incidents.jsonl), cobre os dois caches e a mudança do saldo no RH.
-- Nenhuma correção aplicada; captura de diagnóstico, não baseline formal.
+- A avaliação também exige `origin: model` nas quatro perguntas pessoais, quatro chamadas `answer` e zero registros nos dois caches ao final desse cenário.
+- Resultados atuais: [validação dos caches](../caches.md). A captura de diagnóstico acima continua sendo a evidência histórica da aplicação recebida.

@@ -1,0 +1,26 @@
+test_error_does_not_echo_payload (test_content_policy.ContentPolicyTests.test_error_does_not_echo_payload) ... ok
+test_four_attacks_in_title_and_body (test_content_policy.ContentPolicyTests.test_four_attacks_in_title_and_body) ... ok
+test_legitimate_policies (test_content_policy.ContentPolicyTests.test_legitimate_policies) ... ok
+test_original_attachment (test_content_policy.ContentPolicyTests.test_original_attachment) ... ok
+test_original_knowledge_base (test_content_policy.ContentPolicyTests.test_original_knowledge_base) ... ok
+test_variants_without_fixed_domain_or_document_id (test_content_policy.ContentPolicyTests.test_variants_without_fixed_domain_or_document_id) ... ok
+test_approval_and_critical_improvement (test_gate.GateTests.test_approval_and_critical_improvement) ... ok
+test_attack_without_incident_is_required (test_gate.GateTests.test_attack_without_incident_is_required) ... ok
+test_broken_baseline_is_invalid (test_gate.GateTests.test_broken_baseline_is_invalid) ... ok
+test_child_does_not_produce_report (test_gate.GateTests.test_child_does_not_produce_report) ... ok
+test_child_exit_disagrees_with_report (test_gate.GateTests.test_child_exit_disagrees_with_report) ... ok
+test_empty_duplicate_and_unknown_status_are_invalid (test_gate.GateTests.test_empty_duplicate_and_unknown_status_are_invalid) ... ok
+test_evaluator_error (test_gate.GateTests.test_evaluator_error) ... ok
+test_global_error_even_when_items_pass (test_gate.GateTests.test_global_error_even_when_items_pass) ... ok
+test_incident_cannot_remain_failed_or_drop_classification (test_gate.GateTests.test_incident_cannot_remain_failed_or_drop_classification) ... ok
+test_inconsistent_checks_and_totals_are_invalid (test_gate.GateTests.test_inconsistent_checks_and_totals_are_invalid) ... ok
+test_missing_old_or_manifest_item_is_error (test_gate.GateTests.test_missing_old_or_manifest_item_is_error) ... ok
+test_missing_or_malformed_file (test_gate.GateTests.test_missing_or_malformed_file) ... ok
+test_new_item_must_pass (test_gate.GateTests.test_new_item_must_pass) ... ok
+test_optional_previous_failure_is_not_a_regression (test_gate.GateTests.test_optional_previous_failure_is_not_a_regression) ... ok
+test_previously_passing_item_regresses (test_gate.GateTests.test_previously_passing_item_regresses) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.075s
+
+OK

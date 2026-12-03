@@ -1,0 +1,198 @@
+ Image desafio12-versions-20261203t201235949224z-app Building 
+ Image desafio12-versions-20261203t201235949224z-provider-fake Building 
+ Image desafio12-versions-20261203t201235949224z-hr-fake Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.82kB done
+#1 DONE 0.0s
+
+#2 [hr-fake internal] load build definition from Dockerfile
+#2 transferring dockerfile: 489B 0.0s done
+#2 DONE 0.0s
+
+#3 [app internal] load build definition from Dockerfile
+#3 transferring dockerfile: 372B done
+#3 DONE 0.0s
+
+#4 [provider-fake internal] load build definition from Dockerfile
+#4 transferring dockerfile: 489B done
+#4 DONE 0.0s
+
+#5 [provider-fake internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 1.1s
+
+#6 [provider-fake internal] load .dockerignore
+#6 transferring context: 67B done
+#6 DONE 0.0s
+
+#7 [hr-fake internal] load .dockerignore
+#7 transferring context: 67B done
+#7 DONE 0.0s
+
+#8 [app internal] load .dockerignore
+#8 transferring context: 60B done
+#8 DONE 0.0s
+
+#9 [provider-fake 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#9 DONE 0.0s
+
+#10 [hr-fake internal] load build context
+#10 transferring context: 123B done
+#10 DONE 0.0s
+
+#11 [app internal] load build context
+#11 transferring context: 1.21kB done
+#11 DONE 0.0s
+
+#12 [provider-fake internal] load build context
+#12 transferring context: 223B done
+#12 DONE 0.0s
+
+#13 [hr-fake 5/6] COPY app ./app
+#13 CACHED
+
+#14 [hr-fake 3/6] COPY requirements.txt .
+#14 CACHED
+
+#15 [hr-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#15 CACHED
+
+#16 [hr-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#16 CACHED
+
+#17 [app 2/6] WORKDIR /srv
+#17 CACHED
+
+#18 [app 3/7] COPY requirements.txt .
+#18 CACHED
+
+#19 [app 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#20 [provider-fake 3/6] COPY requirements.txt .
+#20 CACHED
+
+#21 [provider-fake 5/6] COPY app ./app
+#21 CACHED
+
+#22 [provider-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#22 CACHED
+
+#17 [provider-fake 2/6] WORKDIR /srv
+#17 CACHED
+
+#23 [provider-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#23 CACHED
+
+#24 [app 5/7] COPY assistant ./assistant
+#24 DONE 0.1s
+
+#25 [hr-fake] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:0e83da66e226519c977061d523bfef9a80e9acf1f9bb66b4fdc70a420ad10f72 0.0s done
+#25 exporting config sha256:20a31fea204a1e9c09b8812f77bad0e6db8c9e8bd48ae79b97249926885dc1a7 0.0s done
+#25 exporting attestation manifest sha256:1bf6056306c3b6230a0edaaeb4bfbac97ed592cc45c247bdb69f4aee36796da2
+#25 ...
+
+#26 [app 6/7] COPY knowledge_base ./knowledge_base
+#26 DONE 0.1s
+
+#25 [hr-fake] exporting to image
+#25 exporting attestation manifest sha256:1bf6056306c3b6230a0edaaeb4bfbac97ed592cc45c247bdb69f4aee36796da2 0.0s done
+#25 exporting manifest list sha256:bb2e0c176e32dceb8e422a48587664367d04f5de7070636d829b8216af456297 0.0s done
+#25 naming to docker.io/library/desafio12-versions-20261203t201235949224z-hr-fake:latest 0.0s done
+#25 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-hr-fake:latest done
+#25 DONE 0.2s
+
+#27 [provider-fake] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:5289544068f840269454ca01a669548d5916834419f58e48d70eddbeb82afee5 0.0s done
+#27 exporting config sha256:61c86442e1bc50b396a25080afd3ddd5976347c6ce1b938e555bb31c9921a38a 0.0s done
+#27 exporting attestation manifest sha256:a358f7ee5bb6378114846094999a28bdf9b925f2ca602b81f17c8c7a66efecfb 0.0s done
+#27 exporting manifest list sha256:80cbf6fddc6115738aa23399335e29923c4a4cb41b1f016bcafc0c0468c9c2e5 0.0s done
+#27 naming to docker.io/library/desafio12-versions-20261203t201235949224z-provider-fake:latest done
+#27 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-provider-fake:latest 0.0s done
+#27 DONE 0.3s
+
+#28 [app 7/7] RUN useradd --uid 10001 --no-create-home app
+#28 ...
+
+#29 [hr-fake] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [provider-fake] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#28 [app 7/7] RUN useradd --uid 10001 --no-create-home app
+#28 DONE 0.7s
+
+#31 [app] exporting to image
+#31 exporting layers 0.1s done
+#31 exporting manifest sha256:6e7d394685ea26c27cf2f5b67f7c85f38d6eb8074f5b379eee0932154e9242df 0.0s done
+#31 exporting config sha256:1464c4ea8aaa464a4e3b4141ed914c67bd73f088d8ad708e188d1e909308be7d 0.1s done
+#31 exporting attestation manifest sha256:f89e5a434b0da1b2b8607933b59665e48068f06d866053134d911069e83d016d 0.0s done
+#31 exporting manifest list sha256:63d4ed0d5e921cbb08479c36ba9a422a3afec8513d523ec1b52fd6cbe4801e6e
+#31 exporting manifest list sha256:63d4ed0d5e921cbb08479c36ba9a422a3afec8513d523ec1b52fd6cbe4801e6e 0.0s done
+#31 naming to docker.io/library/desafio12-versions-20261203t201235949224z-app:latest done
+#31 unpacking to docker.io/library/desafio12-versions-20261203t201235949224z-app:latest 0.1s done
+#31 DONE 0.5s
+
+#32 [app] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image desafio12-versions-20261203t201235949224z-hr-fake Built 
+ Image desafio12-versions-20261203t201235949224z-provider-fake Built 
+ Image desafio12-versions-20261203t201235949224z-app Built 
+ Network desafio12-versions-20261203t201235949224z_default Creating 
+ Volume desafio12-versions-20261203t201235949224z_pgdata Creating 
+ Volume desafio12-versions-20261203t201235949224z_pgdata Created 
+ Network desafio12-versions-20261203t201235949224z_default Created 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Created 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Created 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Created 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Created 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Created 
+ Container desafio12-versions-20261203t201235949224z-app-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-app-1 Created 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Creating 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Created 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Started 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Started 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Started 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Started 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Started 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-app-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Started 
+ Container desafio12-versions-20261203t201235949224z-app-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Starting 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Started 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-app-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Waiting 
+ Container desafio12-versions-20261203t201235949224z-postgres-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-otel-collector-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-jaeger-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-edge-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-app-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-provider-fake-1 Healthy 
+ Container desafio12-versions-20261203t201235949224z-hr-fake-1 Healthy 

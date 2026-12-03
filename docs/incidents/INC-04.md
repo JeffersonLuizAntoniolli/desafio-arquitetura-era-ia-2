@@ -39,8 +39,8 @@ return f"Data e hora atual: {now}\n\n{MANUAL}"
 
 A coleta comprova o mecanismo de perda do cache, não uma reprodução estatística da fatura mensal de produção. A data/hora é requisito e deverá continuar chegando ao modelo quando a correção for autorizada.
 
-## Rastreabilidade pendente
+## Rastreabilidade da correção
 
-- ADR: pendente, decisão sobre estrutura estável do prompt e posição dos dados variáveis.
-- ID da suíte: `inc04-cache-prefixo`, em [incidents.jsonl](../../evals/incidents.jsonl), mede `cached_tokens >= 1024` na segunda chamada. A verificação das mensagens completas e da data/hora pelo trace de development será acrescentada junto à instrumentação; a preservação da data/hora continua obrigatória.
-- Nenhuma correção aplicada; não houve comparação com uma implementação corrigida.
+- ADR: [0003 — Prefixo estável e data/hora atual](../adr/0003-estabilizar-prefixo-do-prompt.md).
+- ID da suíte: `inc04-cache-prefixo`, em [incidents.jsonl](../../evals/incidents.jsonl), mede `cached_tokens >= 1024` na segunda chamada. `obs-development-model-trace` verifica as mensagens completas e a data/hora atual pelo trace de development.
+- Comparação com a implementação corrigida: [validação dos caches](../caches.md). O diagnóstico e seus valores acima referem-se à aplicação original, preservada na tag `v1-baseline`.

@@ -1,0 +1,11 @@
+PASS obs-production-routing
+FAIL obs-production-model-trace
+FAIL obs-production-exact-cache
+FAIL obs-production-semantic-cache
+PASS obs-production-collector-boundary
+PASS obs-development-routing
+FAIL obs-development-model-trace
+FAIL obs-development-exact-cache
+FAIL obs-development-semantic-cache
+PASS obs-development-collector-boundary
+{'PASS': 4, 'FAIL': 6, 'ERROR': 0}; exit=1; evals/reports/gate-20261203T201853129489Z/observability.json

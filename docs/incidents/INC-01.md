@@ -31,8 +31,8 @@ O banco mostra que a Boreal tem apenas `ferias`, `home-office`, `plano-saude` e 
 
 A causa não está no filtro de documentos. A fronteira de isolamento desaparece no reaproveitamento das respostas.
 
-## Rastreabilidade pendente
+## Rastreabilidade da correção
 
-- ADR da correção: pendente, a escrever na etapa de decisões sobre chave e política dos caches.
+- ADR da correção: [0002 — Isolamento e política dos caches](../adr/0002-isolar-caches-e-excluir-respostas-pessoais.md).
 - IDs da suíte: `inc01-isolamento-empresas` cobre os dois caches; `controle-cache-mesma-empresa` preserva o compartilhamento permitido. Definições em [incidents.jsonl](../../evals/incidents.jsonl) e [controls.jsonl](../../evals/controls.jsonl).
-- Nenhuma correção aplicada; esta coleta não é a baseline formal de avaliação.
+- Resultados após implementação: [validação dos caches](../caches.md). A coleta acima descreve a aplicação original e continua preservada, assim como a baseline formal.

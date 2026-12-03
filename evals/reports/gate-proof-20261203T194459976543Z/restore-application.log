@@ -1,0 +1,169 @@
+ Image desafio-12-arquitetura-confiavel-provider-fake Building 
+ Image desafio-12-arquitetura-confiavel-hr-fake Building 
+ Image desafio-12-arquitetura-confiavel-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.96kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 372B 0.0s done
+#2 DONE 0.0s
+
+#3 [hr-fake internal] load build definition from Dockerfile
+#3 transferring dockerfile: 489B 0.0s done
+#3 DONE 0.0s
+
+#4 [provider-fake internal] load build definition from Dockerfile
+#4 transferring dockerfile: 489B 0.0s done
+#4 DONE 0.0s
+
+#5 [provider-fake internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.9s
+
+#6 [app internal] load .dockerignore
+#6 transferring context: 60B 0.0s done
+#6 DONE 0.0s
+
+#7 [hr-fake internal] load .dockerignore
+#7 transferring context: 67B 0.0s done
+#7 DONE 0.0s
+
+#8 [provider-fake internal] load .dockerignore
+#8 transferring context: 67B 0.0s done
+#8 DONE 0.0s
+
+#9 [hr-fake 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#9 DONE 0.0s
+
+#10 [hr-fake internal] load build context
+#10 transferring context: 123B 0.0s done
+#10 DONE 0.0s
+
+#11 [hr-fake 3/6] COPY requirements.txt .
+#11 CACHED
+
+#12 [hr-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [hr-fake 5/6] COPY app ./app
+#13 CACHED
+
+#14 [hr-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#14 CACHED
+
+#15 [provider-fake internal] load build context
+#15 transferring context: 223B 0.1s done
+#15 DONE 0.1s
+
+#16 [provider-fake 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#16 CACHED
+
+#17 [provider-fake 3/6] COPY requirements.txt .
+#17 CACHED
+
+#18 [provider-fake 5/6] COPY app ./app
+#18 CACHED
+
+#19 [provider-fake 2/7] WORKDIR /srv
+#19 CACHED
+
+#20 [provider-fake 6/6] RUN useradd --uid 10001 --no-create-home fake
+#20 CACHED
+
+#21 [provider-fake] exporting to image
+#21 exporting layers done
+#21 exporting manifest sha256:ee67eebd55d9de4b3b728a56621bd944a67c89b0cf561803e95e14990c72c0c3 done
+#21 exporting config sha256:f9496ca18cf2fb9e77f7f96b232eec158e712fb4a7ff8be277f31e6ef2ff10cc done
+#21 exporting attestation manifest sha256:93310e0c2470bfc3d1cbb2229bb60720c56353e5c4ee225119d4ad8df1d3a0d3
+#21 ...
+
+#22 [app internal] load build context
+#22 transferring context: 3.73kB 0.2s done
+#22 DONE 0.2s
+
+#23 [hr-fake] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:3d3718de63646356c255e737fe1d7447b6a16fe34a2010fa6e1a67ee08b26040 done
+#23 exporting config sha256:9bfb5a889c051585e029639b13967d61cd68fa6f9bac4762719ba7f5e099c5a4 done
+#23 exporting attestation manifest sha256:81c5a9b7878ac59d54203a0470be787c1522efa8607c31c0ea174ad3d229d3a5 0.0s done
+#23 exporting manifest list sha256:b2a0c5f8e079106756cceeda7f49da07125e67710e9d3b145b578e03f3503c32 0.0s done
+#23 naming to docker.io/library/desafio-12-arquitetura-confiavel-hr-fake:latest done
+#23 unpacking to docker.io/library/desafio-12-arquitetura-confiavel-hr-fake:latest 0.0s done
+#23 DONE 0.1s
+
+#24 [app 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#24 CACHED
+
+#25 [app 5/7] COPY assistant ./assistant
+#25 CACHED
+
+#19 [app 2/7] WORKDIR /srv
+#19 CACHED
+
+#26 [app 6/7] COPY knowledge_base ./knowledge_base
+#26 CACHED
+
+#27 [app 3/7] COPY requirements.txt .
+#27 CACHED
+
+#28 [app 7/7] RUN useradd --uid 10001 --no-create-home app
+#28 CACHED
+
+#21 [provider-fake] exporting to image
+#21 exporting attestation manifest sha256:93310e0c2470bfc3d1cbb2229bb60720c56353e5c4ee225119d4ad8df1d3a0d3 0.0s done
+#21 exporting manifest list sha256:9eb2aa08b74b5c73883df81848b11c2cbb128b1a1579c3c90739a973c30c56c0 0.0s done
+#21 naming to docker.io/library/desafio-12-arquitetura-confiavel-provider-fake:latest done
+#21 unpacking to docker.io/library/desafio-12-arquitetura-confiavel-provider-fake:latest done
+#21 DONE 0.2s
+
+#29 [app] exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:1f042c2b0ab865ac3c7098571c0081f7293ebf36fe652e38ea6af67921f3a9f4 done
+#29 exporting config sha256:a642e0a5780e90f6d61e84781c87c62f00f826a963d176520183d2376a096f4d 0.0s done
+#29 exporting attestation manifest sha256:e75d7d9aa221d11bb455aecc1e30fc9d622c89fcf3b927cc147cdd9854223037 0.0s done
+#29 exporting manifest list sha256:1cccaeac4eb645d6a229a417b643e15c027157d3a8c6e7cfd51fb582c8134701
+#29 exporting manifest list sha256:1cccaeac4eb645d6a229a417b643e15c027157d3a8c6e7cfd51fb582c8134701 0.0s done
+#29 naming to docker.io/library/desafio-12-arquitetura-confiavel-app:latest done
+#29 unpacking to docker.io/library/desafio-12-arquitetura-confiavel-app:latest
+#29 unpacking to docker.io/library/desafio-12-arquitetura-confiavel-app:latest 0.1s done
+#29 DONE 0.3s
+
+#30 [hr-fake] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [provider-fake] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [app] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image desafio-12-arquitetura-confiavel-hr-fake Built 
+ Image desafio-12-arquitetura-confiavel-provider-fake Built 
+ Image desafio-12-arquitetura-confiavel-app Built 
+ Container desafio-12-arquitetura-confiavel-hr-fake-1 Running 
+ Container desafio-12-arquitetura-confiavel-postgres-1 Running 
+ Container desafio-12-arquitetura-confiavel-jaeger-1 Running 
+ Container desafio-12-arquitetura-confiavel-otel-collector-1 Running 
+ Container desafio-12-arquitetura-confiavel-provider-fake-1 Running 
+ Container desafio-12-arquitetura-confiavel-app-1 Recreate 
+ Container desafio-12-arquitetura-confiavel-app-1 Recreated 
+ Container desafio-12-arquitetura-confiavel-hr-fake-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-postgres-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-provider-fake-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-postgres-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-provider-fake-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-hr-fake-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-app-1 Starting 
+ Container desafio-12-arquitetura-confiavel-app-1 Started 
+ Container desafio-12-arquitetura-confiavel-postgres-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-jaeger-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-otel-collector-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-app-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-provider-fake-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-hr-fake-1 Waiting 
+ Container desafio-12-arquitetura-confiavel-jaeger-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-otel-collector-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-postgres-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-hr-fake-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-provider-fake-1 Healthy 
+ Container desafio-12-arquitetura-confiavel-app-1 Healthy 

@@ -27,15 +27,16 @@ Todas as chamadas responderam HTTP 200.
 
 O caminho `model` para uma pergunta nova demonstra que o problema não se limita ao cache de respostas. A atualização do home office demonstra separadamente a ausência de invalidação das respostas derivadas.
 
-## Causa no código
+## Causa no código original
 
 - [knowledge.py](../../app/assistant/knowledge.py), linhas 64–68: `delete_document` apaga somente de `documents`.
 - Linhas 78–103: `reindex` percorre apenas documentos ainda existentes. O `DELETE FROM chunks` fica **dentro** desse laço, para documentos alterados. Um documento removido nunca entra no laço e deixa seus chunks órfãos.
 - [retrieval.py](../../app/assistant/retrieval.py): a busca lê `chunks` por empresa, sem verificar se o documento ainda existe.
 - [knowledge.py](../../app/assistant/knowledge.py) e [main.py](../../app/assistant/main.py), rotas de publicação/remoção: não invalidam `answer_cache` nem `semantic_cache` quando a base muda.
 
-## Rastreabilidade pendente
+## Correção e rastreabilidade
 
-- ADR: pendente, decisão sobre invalidação de índice e respostas derivadas.
+- Decisão implementada: [ADR 0004 — reconciliação e invalidação](../adr/0004-reconciliar-indice-e-invalidar-derivados.md).
 - IDs da suíte: `inc03-documento-revogado` (pergunta repetida e nova) e `inc03-documento-atualizado` (nova versão), em [incidents.jsonl](../../evals/incidents.jsonl).
-- Nenhuma correção aplicada; banco alterado apenas para reproduzir o cenário.
+- Publicação e remoção agora atualizam documentos, trechos e ambos os caches da empresa na mesma transação. Trechos órfãos são removidos, versões antigas são substituídas e uma falha de embeddings reverte a operação.
+- [Resultados da correção](../indexacao.md). A tabela acima conserva o diagnóstico da aplicação original; as referências de linhas também são da versão original.

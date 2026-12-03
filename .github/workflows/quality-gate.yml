@@ -1,0 +1,51 @@
+name: Gate pareado
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APP_ENV: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Preparar ambiente descartável
+        run: |
+          mkdir -p evals/reports/ci
+          cp .env.example .env
+          docker compose version
+          docker compose -p desafio-12-arquitetura-confiavel up -d --build --wait
+      - name: Executar gate local e CI
+        run: python3 evals/gate.py
+      - name: Capturar logs dos serviços
+        if: always()
+        run: |
+          mkdir -p evals/reports/ci
+          docker compose -p desafio-12-arquitetura-confiavel ps -a > evals/reports/ci/services.log
+          docker compose -p desafio-12-arquitetura-confiavel logs --no-color > evals/reports/ci/compose.log 2>&1
+      - name: Guardar evidências mesmo em falha
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evals/reports/gate-*/
+            evals/reports/ci/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Limpar ambiente descartável
+        if: always()
+        run: docker compose -p desafio-12-arquitetura-confiavel down -v
