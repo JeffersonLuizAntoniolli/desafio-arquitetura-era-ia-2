@@ -4,7 +4,7 @@
 
 Este repositório registra a evolução do assistente de RH Vereda, sobre a base [devfullcycle/desafio-arquitetura-era-ia-2](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2), commit `465b4efc19c37871ea71ff9b55c522fb255d4180`. O [enunciado original](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/README.md) define os requisitos de entrega.
 
-**Estado em 03/12/2026: correções dos seis incidentes, gate pareado e workflow implementados localmente.** A defesa do INC-05 recusa documentos hostis antes da escrita/indexação, complementando observabilidade, caches e sincronização documental. A tag local `v1-baseline` continua identificando a aplicação original. Faltam as execuções públicas de CI exigidas e a validação final de entrega. Nada foi publicado no GitHub ou enviado à Full Cycle nesta etapa.
+**Estado em 03/12/2026: fork público, correções dos seis incidentes e CI comprovado.** O commit de implementação `0e59e67` e a tag `v1-baseline` estão publicados. A execução da main foi aprovada; o PR de regressão deliberada do INC-01 foi reprovado e encerrado sem integração. Os links e resultados estão na seção Gate e CI. O desafio ainda não foi enviado à Full Cycle.
 
 ## Como rodar
 
@@ -119,10 +119,10 @@ O [workflow GitHub Actions](.github/workflows/quality-gate.yml) está preparado 
 
 | Prova pública exigida | Estado |
 |---|---|
-| Link do workflow aprovado na `main` | Pendente: ainda não publicado/executado no GitHub |
-| Link do workflow reprovado por regressão deliberada | Pendente: ainda não publicado/executado no GitHub |
+| Link do workflow aprovado na `main` | [Aprovado no commit 0e59e67](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/actions/runs/47198128155) — 34 PASS, 0 FAIL, 0 ERROR |
+| Link do workflow reprovado por regressão deliberada | [INC-01 detectado](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/actions/runs/47198282140) — 33 PASS, 1 FAIL, 0 ERROR; [PR #1 encerrado sem integrar](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/pull/1) |
 
-A validação local e a validação estática do workflow não substituem esses links.
+Os relatórios reais do GitHub foram conferidos: a aprovação inclui 27 testes locais, 23 cenários integrados e dez verificações de observabilidade. A regressão altera apenas duas linhas da leitura do cache exato e falha exclusivamente no INC-01, com saída 1. Testes e workflow permanecem iguais; a main preserva a correção.
 
 ### Revisão de compatibilidade do avaliador
 
@@ -198,7 +198,7 @@ A baseline foi criada uma única vez com `python3 evals/run.py --baseline`. Essa
 
 O JSON identifica cada item, critérios, resultados, motivos e evidências, além do commit de referência, estado do diretório de trabalho e hashes dos arquivos de avaliação. A execução antecedeu o commit local que cria a tag; `evaluated_commit` identifica a base clonada, e `worktree_status` registra que a suíte/documentação ainda não estavam commitadas naquele momento. O conteúdo de `app/` testado é o original.
 
-O gate e o workflow foram implementados após essas etapas históricas. A baseline permanece intacta; os resultados atuais e as provas de aprovação/reprovação estão na [validação do gate](docs/gate.md). Links reais do CI serão adicionados quando a publicação for autorizada.
+O gate e o workflow foram implementados após essas etapas históricas. A baseline permanece intacta; os resultados atuais e as provas de aprovação/reprovação estão na [validação do gate](docs/gate.md). Os links reais do CI aprovado e da regressão reprovada estão registrados na seção Gate e CI.
 
 ## Mapa de decisões
 
@@ -213,4 +213,4 @@ As decisões de observabilidade, cache, indexação, defesa e gate estão regist
 | [Captura por ambiente e redação na telemetria](docs/adr/0001-telemetria-e-redacao.md) | INC-06 | Implementada — nível solução |
 | [Comparação pareada e falha explícita do avaliador](docs/adr/0006-gate-pareado-e-ci.md) | Todos | Implementada — nível solução |
 
-O [threat model](docs/threat-model.md) registra as fronteiras, a cobertura e os riscos residuais. Permanecem pendentes as provas públicas de CI e a validação final de entrega. A tag e o arquivo `v1-baseline` permanecem intactos para comparação.
+O [threat model](docs/threat-model.md) registra as fronteiras, a cobertura e os riscos residuais. As provas públicas de CI estão concluídas; a entrega à plataforma permanece pendente. A tag e o arquivo `v1-baseline` permanecem intactos para comparação.

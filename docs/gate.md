@@ -52,11 +52,20 @@ As regressões de itens antes aprovados e as falhas internas do avaliador també
 
 O script para temporariamente o ambiente original para liberar as portas, sem remover seu volume. A cópia usa outro projeto/volume, removido ao final, e o original é retomado. [Procedimento, resultados e hashes](validacao-versoes.md). Os resultados anteriores abaixo são históricos; a prova de troca completa registra também os seis novos testes de compatibilidade.
 
-## CI preparado, sem execução remota
+## CI executado no fork público
 
 O [workflow](../.github/workflows/quality-gate.yml) usa o mesmo comando, em cada push/PR e acionamento manual, com logs/artefatos preservados mesmo em falha e limpeza ao final. Não usa chave real de IA nem publica o repositório.
 
-As provas públicas exigidas pelo enunciado permanecem pendentes: link de execução aprovada na `main` e link de execução reprovada por regressão deliberada. Nenhum desses links foi inventado ou substituído por um resultado local. Serão obtidos quando a publicação for autorizada.
+Provas públicas concluídas em 03/12/2026 no fork [JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2):
+
+| Execução | Resultado verificado nos artefatos |
+|---|---|
+| [Main: implementação 0e59e67](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/actions/runs/47198128155) | CI aprovado; gate com saída 0, 34 PASS, 0 FAIL, 0 ERROR; 27 testes locais, 23 cenários integrados e dez verificações de observabilidade aprovados |
+| [Regressão deliberada do INC-01](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/actions/runs/47198282140) | CI reprovado; gate com saída 1, 33 PASS, 1 FAIL, 0 ERROR; falha exclusiva no cenário inc01-isolamento-empresas |
+
+O [PR #1](https://github.com/JeffersonLuizAntoniolli/desafio-arquitetura-era-ia-2/pull/1) altera somente duas linhas de app/assistant/cache.py, removendo o filtro de empresa da consulta do cache exato. Seu commit é 7de75b80f6ee9e4b9ed44eef5aec3891c33a124e; o CI de pull request avaliou o merge de teste a2a650d1c685809ac8fa2364ce4a08d9538c186b. Os testes e o workflow não foram modificados. O PR foi encerrado sem integração, e a branch de prova foi preservada. A main mantém a correção.
+
+A tag pública v1-baseline aponta para 3f9ecb15a80406b3579c45d971aa8d2ad74e9a11. O arquivo .env não consta da árvore nem do histórico publicado. Os artefatos completos das execuções foram baixados e conferidos; sua retenção no GitHub é de 14 dias, conforme o workflow. O envio à Full Cycle ainda não foi realizado.
 
 ## Resultados locais — 03/12/2026
 

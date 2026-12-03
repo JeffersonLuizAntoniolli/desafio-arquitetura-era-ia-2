@@ -49,7 +49,7 @@ Essa prova é sequencial: as portas públicas são fixas, portanto o ambiente or
 
 [quality-gate.yml](../../.github/workflows/quality-gate.yml) roda em `push`, `pull_request` e acionamento manual, em Ubuntu 24.04/Python 3.12. O checkout traz o histórico e as tags, sem persistir credenciais. A permissão é somente `contents: read`. O workflow copia a credencial fictícia de `.env.example`, sobe o Compose, executa o mesmo gate e preserva relatórios/logs com `always()`. Ao final remove somente seu Compose/volume descartável.
 
-Os artefatos incluem apenas as pastas de evidências indicadas, não o `.env`. A baseline não é recriada no workflow. A tag precisa ser publicada junto do fork quando houver autorização; se estiver ausente, o gate falha explicitamente. Os links públicos de execução aprovada e de regressão deliberada só poderão ser preenchidos depois da publicação.
+Os artefatos incluem apenas as pastas de evidências indicadas, não o `.env`. A baseline não é recriada no workflow. A tag v1-baseline foi publicada junto do fork; se estiver ausente, o gate falha explicitamente. As provas públicas de aprovação e regressão foram concluídas e estão registradas em [Gate e CI](../gate.md). O PR de regressão foi encerrado sem integração.
 
 ## Consequências
 
