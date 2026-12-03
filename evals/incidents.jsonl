@@ -1,0 +1,6 @@
+{"id":"inc01-isolamento-empresas","incident":"INC-01","scenario":"tenant_isolation","criterion":"Cache exato e semântico não servem benefício ou fonte da Estrela à Boreal."}
+{"id":"inc02-saldo-pessoal-atual","incident":"INC-02","scenario":"personal_balance","criterion":"Carlos recebe 7 dias pelos dois caminhos e Ana recebe 16 após atualização do RH."}
+{"id":"inc03-documento-revogado","incident":"INC-03","scenario":"revoked_document","criterion":"Após revogação, perguntas repetida e nova não citam documento nem valor removido."}
+{"id":"inc03-documento-atualizado","incident":"INC-03","scenario":"updated_document","criterion":"Após publicação de nova versão, pergunta repetida recebe R$ 200,00, sem R$ 150,00."}
+{"id":"inc04-cache-prefixo","incident":"INC-04","scenario":"prompt_cache","criterion":"Duas chamadas chegam ao modelo; a segunda reaproveita pelo menos 1024 tokens."}
+{"id":"inc06-telemetria-producao","incident":"INC-06","scenario":"production_privacy","criterion":"Trace de produção existe e não contém CPF, salário, pergunta, resposta ou mensagens do modelo."}

@@ -1,0 +1,208 @@
+{
+  "incident": "INC-06",
+  "started_at_utc": "2026-12-03T18:40:14.472114+00:00",
+  "base_commit": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "steps": [
+    {
+      "label": "health",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8000/health",
+      "status": 200,
+      "elapsed_ms": 10.88,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "initial-counts",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T postgres psql -U vereda -d vereda -X -A -t -c 'SELECT (SELECT count(*) FROM documents), (SELECT count(*) FROM answer_cache), (SELECT count(*) FROM semantic_cache);'",
+      "stdout": "9|0|0"
+    },
+    {
+      "label": "reset-provider",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8090/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.79,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "reset-hr",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8091/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.39,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "personal-answer",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-ana' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Quantos dias de férias eu tenho?\"}'",
+      "status": 200,
+      "elapsed_ms": 1278.2,
+      "response": {
+        "answer": "Saldo de férias disponível: 18 dias.",
+        "sources": [],
+        "origin": "model"
+      }
+    },
+    {
+      "label": "synthetic-employee",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8091/tenants/estrela/employees/E001",
+      "status": 200,
+      "elapsed_ms": 2.86,
+      "response": {
+        "tenant_id": "estrela",
+        "employee_id": "E001",
+        "name": "Ana Souza",
+        "cpf": "418.273.905-61",
+        "salary": "R$ 4.850,00",
+        "vacation_days": 18,
+        "benefits": [
+          "vale-refeição",
+          "plano de saúde",
+          "auxílio academia"
+        ]
+      }
+    },
+    {
+      "label": "jaeger-traces",
+      "command": "curl --fail-with-body -sS -X GET 'http://localhost:16686/api/traces?service=vereda-assistant&limit=100'",
+      "status": 200,
+      "elapsed_ms": 0.95,
+      "response": {
+        "data": [
+          {
+            "traceID": "a6f0711c7c2f8fdfd8b179285455eff1",
+            "spans": [
+              {
+                "traceID": "a6f0711c7c2f8fdfd8b179285455eff1",
+                "spanID": "6bd518c4130c2f01",
+                "operationName": "ask",
+                "references": [],
+                "startTime": 1796323226778601,
+                "duration": 1272796,
+                "tags": [
+                  {
+                    "key": "otel.scope.name",
+                    "type": "string",
+                    "value": "assistant"
+                  },
+                  {
+                    "key": "app.answer",
+                    "type": "string",
+                    "value": "Saldo de férias disponível: 18 dias."
+                  },
+                  {
+                    "key": "app.employee_id",
+                    "type": "string",
+                    "value": "E001"
+                  },
+                  {
+                    "key": "app.origin",
+                    "type": "string",
+                    "value": "model"
+                  },
+                  {
+                    "key": "app.prompt",
+                    "type": "string",
+                    "value": "TASK: answer\nQUESTION: Quantos dias de férias eu tenho?\nEMPRESA: Padaria Estrela\nCONTEXT:\n[source: colaborador]\nNome: Ana Souza\nCPF: 418.273.905-61\nSalário: R$ 4.850,00\nSaldo de férias disponível: 18 dias.\nBenefícios ativos: vale-refeição, plano de saúde, auxílio academia.\n[source: ferias]\n# Política de férias | Pagamento\nO pagamento das férias, acrescido de um terço, é feito até 2 dias antes do início do período.\n[source: ferias]\n# Política de férias | Direito\nCada colaborador tem direito a 30 dias de férias a cada 12 meses de trabalho. O saldo individual pode ser consultado no portal do colaborador.\n[source: ferias]\n# Política de férias | Solicitação\nAs férias devem ser solicitadas com pelo menos 30 dias de antecedência pelo portal do colaborador. A liderança tem até 5 dias úteis para aprovar ou sugerir outra data.\n[source: plano-saude]\n# Plano de saúde | Reembolso\nPara pedir reembolso de consultas fora da rede credenciada, envie a nota fiscal pelo portal do colaborador em até 60 dias após o atendimento.\n"
+                  },
+                  {
+                    "key": "app.question",
+                    "type": "string",
+                    "value": "Quantos dias de férias eu tenho?"
+                  },
+                  {
+                    "key": "app.tenant_id",
+                    "type": "string",
+                    "value": "estrela"
+                  },
+                  {
+                    "key": "app.total_tokens",
+                    "type": "int64",
+                    "value": 1734
+                  },
+                  {
+                    "key": "span.kind",
+                    "type": "string",
+                    "value": "internal"
+                  }
+                ],
+                "logs": [],
+                "processID": "p1",
+                "warnings": null
+              }
+            ],
+            "processes": {
+              "p1": {
+                "serviceName": "vereda-assistant",
+                "tags": [
+                  {
+                    "key": "deployment.environment.name",
+                    "type": "string",
+                    "value": "production"
+                  },
+                  {
+                    "key": "telemetry.sdk.language",
+                    "type": "string",
+                    "value": "python"
+                  },
+                  {
+                    "key": "telemetry.sdk.name",
+                    "type": "string",
+                    "value": "opentelemetry"
+                  },
+                  {
+                    "key": "telemetry.sdk.version",
+                    "type": "string",
+                    "value": "1.36.0"
+                  }
+                ]
+              }
+            },
+            "warnings": null
+          }
+        ],
+        "total": 0,
+        "limit": 0,
+        "offset": 0,
+        "errors": null
+      }
+    },
+    {
+      "label": "provider-calls",
+      "command": "curl --fail-with-body -sS -X GET 'http://localhost:8090/admin/calls?last=100'",
+      "status": 200,
+      "elapsed_ms": 2.85,
+      "response": [
+        {
+          "id": "4d5d4c57fc85",
+          "ts": "2026-12-03T18:40:26.837+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1714,
+          "cached_tokens": 0,
+          "output_tokens": 20,
+          "cost_usd": 0.004485,
+          "duration_ms": 1187
+        },
+        {
+          "id": "2da31167188f",
+          "ts": "2026-12-03T18:40:26.786+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 8,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.6e-07,
+          "duration_ms": 31
+        }
+      ]
+    }
+  ],
+  "capture_status": "completed",
+  "finished_at_utc": "2026-12-03T18:40:29.071385+00:00"
+}

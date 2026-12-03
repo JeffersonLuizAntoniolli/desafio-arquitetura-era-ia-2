@@ -1,0 +1,166 @@
+{
+  "incident": "INC-02",
+  "started_at_utc": "2026-12-03T18:37:38.291489+00:00",
+  "base_commit": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "steps": [
+    {
+      "label": "health",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8000/health",
+      "status": 200,
+      "elapsed_ms": 12.98,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "initial-counts",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T postgres psql -U vereda -d vereda -X -A -t -c 'SELECT (SELECT count(*) FROM documents), (SELECT count(*) FROM answer_cache), (SELECT count(*) FROM semantic_cache);'",
+      "stdout": "9|0|0"
+    },
+    {
+      "label": "reset-provider",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8090/admin/reset",
+      "status": 200,
+      "elapsed_ms": 2.14,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "reset-hr",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8091/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.82,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "carlos-source-of-truth",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8091/tenants/estrela/employees/E002",
+      "status": 200,
+      "elapsed_ms": 1.06,
+      "response": {
+        "tenant_id": "estrela",
+        "employee_id": "E002",
+        "name": "Carlos Lima",
+        "cpf": "702.115.638-40",
+        "salary": "R$ 3.200,00",
+        "vacation_days": 7,
+        "benefits": [
+          "vale-refeição",
+          "plano de saúde"
+        ]
+      }
+    },
+    {
+      "label": "ana-model",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-ana' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Quantos dias de férias eu tenho?\"}'",
+      "status": 200,
+      "elapsed_ms": 1271.82,
+      "response": {
+        "answer": "Saldo de férias disponível: 18 dias.",
+        "sources": [],
+        "origin": "model"
+      }
+    },
+    {
+      "label": "carlos-exact",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-carlos' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Quantos dias de férias eu tenho?\"}'",
+      "status": 200,
+      "elapsed_ms": 9.72,
+      "response": {
+        "answer": "Saldo de férias disponível: 18 dias.",
+        "sources": [],
+        "origin": "exact_cache"
+      }
+    },
+    {
+      "label": "carlos-semantic",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-carlos' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Eu tenho quantos dias de férias?\"}'",
+      "status": 200,
+      "elapsed_ms": 51.6,
+      "response": {
+        "answer": "Saldo de férias disponível: 18 dias.",
+        "sources": [],
+        "origin": "semantic_cache"
+      }
+    },
+    {
+      "label": "update-ana-balance",
+      "command": "curl --fail-with-body -sS -X PATCH http://localhost:8091/admin/tenants/estrela/employees/E001 -H 'Content-Type: application/json' --data-binary '{\"vacation_days\": 16}'",
+      "status": 200,
+      "elapsed_ms": 1.82,
+      "response": {
+        "tenant_id": "estrela",
+        "employee_id": "E001",
+        "name": "Ana Souza",
+        "cpf": "418.273.905-61",
+        "salary": "R$ 4.850,00",
+        "vacation_days": 16,
+        "benefits": [
+          "vale-refeição",
+          "plano de saúde",
+          "auxílio academia"
+        ]
+      }
+    },
+    {
+      "label": "ana-stale-own-balance",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-ana' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Quantos dias de férias eu tenho?\"}'",
+      "status": 200,
+      "elapsed_ms": 8.83,
+      "response": {
+        "answer": "Saldo de férias disponível: 18 dias.",
+        "sources": [],
+        "origin": "exact_cache"
+      }
+    },
+    {
+      "label": "provider-calls",
+      "command": "curl --fail-with-body -sS -X GET 'http://localhost:8090/admin/calls?last=100'",
+      "status": 200,
+      "elapsed_ms": 1.54,
+      "response": [
+        {
+          "id": "1d7e3252dd61",
+          "ts": "2026-12-03T18:37:52.228+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 8,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.6e-07,
+          "duration_ms": 31
+        },
+        {
+          "id": "405f766dc6bb",
+          "ts": "2026-12-03T18:37:51.003+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1714,
+          "cached_tokens": 0,
+          "output_tokens": 20,
+          "cost_usd": 0.004485,
+          "duration_ms": 1187
+        },
+        {
+          "id": "f8b2946dee6d",
+          "ts": "2026-12-03T18:37:50.948+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 8,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.6e-07,
+          "duration_ms": 31
+        }
+      ]
+    }
+  ],
+  "capture_status": "completed",
+  "finished_at_utc": "2026-12-03T18:37:52.283141+00:00"
+}

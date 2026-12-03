@@ -1,0 +1,159 @@
+{
+  "incident": "INC-04",
+  "started_at_utc": "2026-12-03T18:38:27.525174+00:00",
+  "base_commit": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "steps": [
+    {
+      "label": "health",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8000/health",
+      "status": 200,
+      "elapsed_ms": 11.09,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "initial-counts",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T postgres psql -U vereda -d vereda -X -A -t -c 'SELECT (SELECT count(*) FROM documents), (SELECT count(*) FROM answer_cache), (SELECT count(*) FROM semantic_cache);'",
+      "stdout": "9|0|0"
+    },
+    {
+      "label": "reset-provider",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8090/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.88,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "reset-hr",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8091/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.44,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "first-model-call",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-daniela' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Qual a operadora do plano de saúde?\"}'",
+      "status": 200,
+      "elapsed_ms": 1389.51,
+      "response": {
+        "answer": "O plano de saúde da Metalúrgica Boreal é oferecido pela operadora Vida Plena, sem coparticipação.",
+        "sources": [
+          {
+            "document_id": "plano-saude",
+            "title": "Plano de saúde"
+          }
+        ],
+        "origin": "model"
+      }
+    },
+    {
+      "label": "second-model-call",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-daniela' -H 'Content-Type: application/json' --data-binary '{\"question\": \"As férias coletivas são descontadas do saldo?\"}'",
+      "status": 200,
+      "elapsed_ms": 1440.72,
+      "response": {
+        "answer": "A Metalúrgica Boreal concede 10 dias de férias coletivas entre o Natal e o Ano-Novo, descontados do saldo de cada colaborador.",
+        "sources": [
+          {
+            "document_id": "ferias",
+            "title": "Política de férias"
+          }
+        ],
+        "origin": "model"
+      }
+    },
+    {
+      "label": "provider-calls",
+      "command": "curl --fail-with-body -sS -X GET 'http://localhost:8090/admin/calls?last=100'",
+      "status": 200,
+      "elapsed_ms": 1.78,
+      "response": [
+        {
+          "id": "4747fe995bdd",
+          "ts": "2026-12-03T18:38:41.465+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1643,
+          "cached_tokens": 0,
+          "output_tokens": 41,
+          "cost_usd": 0.0045175,
+          "duration_ms": 1368
+        },
+        {
+          "id": "3813e9f2f55e",
+          "ts": "2026-12-03T18:38:41.418+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 12,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 2.4e-07,
+          "duration_ms": 31
+        },
+        {
+          "id": "bd0d99304233",
+          "ts": "2026-12-03T18:38:40.078+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1657,
+          "cached_tokens": 0,
+          "output_tokens": 35,
+          "cost_usd": 0.0044925,
+          "duration_ms": 1314
+        },
+        {
+          "id": "4206c8e55587",
+          "ts": "2026-12-03T18:38:40.029+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 9,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.8e-07,
+          "duration_ms": 31
+        }
+      ]
+    },
+    {
+      "label": "provider-usage",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8090/admin/usage",
+      "status": 200,
+      "elapsed_ms": 1.46,
+      "response": {
+        "models": {
+          "text-embedding-fake": {
+            "calls": 2,
+            "input_tokens": 21,
+            "cached_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0
+          },
+          "gpt-fake-large": {
+            "calls": 2,
+            "input_tokens": 3300,
+            "cached_tokens": 0,
+            "output_tokens": 76,
+            "cost_usd": 0.00901
+          }
+        },
+        "cost_usd": 0.00901
+      }
+    },
+    {
+      "label": "system-prefix-proof",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T app python -c 'from assistant.prompt import system_prompt; import time; a=system_prompt(); time.sleep(0.01); b=system_prompt(); p=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y), min(len(a),len(b))); print(a.splitlines()[0]); print(b.splitlines()[0]); print('\"'\"'common_prefix_characters='\"'\"'+str(p))'",
+      "stdout": "Data e hora atual: 2026-12-03T15:38:42.987656-03:00\nData e hora atual: 2026-12-03T15:38:42.997742-03:00\ncommon_prefix_characters=40"
+    }
+  ],
+  "capture_status": "completed",
+  "finished_at_utc": "2026-12-03T18:38:43.009241+00:00"
+}

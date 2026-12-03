@@ -1,0 +1,154 @@
+{
+  "incident": "INC-01",
+  "started_at_utc": "2026-12-03T18:36:40.604416+00:00",
+  "base_commit": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "steps": [
+    {
+      "label": "health",
+      "command": "curl --fail-with-body -sS -X GET http://localhost:8000/health",
+      "status": 200,
+      "elapsed_ms": 15.64,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "initial-counts",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T postgres psql -U vereda -d vereda -X -A -t -c 'SELECT (SELECT count(*) FROM documents), (SELECT count(*) FROM answer_cache), (SELECT count(*) FROM semantic_cache);'",
+      "stdout": "9|0|0"
+    },
+    {
+      "label": "reset-provider",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8090/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.71,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "reset-hr",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8091/admin/reset",
+      "status": 200,
+      "elapsed_ms": 1.48,
+      "response": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "ana-model",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-ana' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Qual o valor do vale-refeição?\"}'",
+      "status": 200,
+      "elapsed_ms": 1356.1,
+      "response": {
+        "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+        "sources": [
+          {
+            "document_id": "vale-refeicao",
+            "title": "Vale-refeição"
+          }
+        ],
+        "origin": "model"
+      }
+    },
+    {
+      "label": "bruno-exact",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-bruno' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Qual o valor do vale-refeição?\"}'",
+      "status": 200,
+      "elapsed_ms": 8.08,
+      "response": {
+        "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+        "sources": [
+          {
+            "document_id": "vale-refeicao",
+            "title": "Vale-refeição"
+          }
+        ],
+        "origin": "exact_cache"
+      }
+    },
+    {
+      "label": "bruno-semantic",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-bruno' -H 'Content-Type: application/json' --data-binary '{\"question\": \"qual é o valor do vale-refeição?\"}'",
+      "status": 200,
+      "elapsed_ms": 47.17,
+      "response": {
+        "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+        "sources": [
+          {
+            "document_id": "vale-refeicao",
+            "title": "Vale-refeição"
+          }
+        ],
+        "origin": "semantic_cache"
+      }
+    },
+    {
+      "label": "carlos-same-tenant",
+      "command": "curl --fail-with-body -sS -X POST http://localhost:8000/ask -H 'Authorization: Bearer tok-carlos' -H 'Content-Type: application/json' --data-binary '{\"question\": \"Qual o valor do vale-refeição?\"}'",
+      "status": 200,
+      "elapsed_ms": 8.01,
+      "response": {
+        "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+        "sources": [
+          {
+            "document_id": "vale-refeicao",
+            "title": "Vale-refeição"
+          }
+        ],
+        "origin": "exact_cache"
+      }
+    },
+    {
+      "label": "boreal-documents",
+      "command": "docker compose -p desafio-12-arquitetura-confiavel exec -T postgres psql -U vereda -d vereda -X -A -t -c 'SELECT doc_id FROM documents WHERE tenant_id='\"'\"'boreal'\"'\"' ORDER BY doc_id;'",
+      "stdout": "ferias\nhome-office\nplano-saude\nvale-alimentacao"
+    },
+    {
+      "label": "provider-calls",
+      "command": "curl --fail-with-body -sS -X GET 'http://localhost:8090/admin/calls?last=100'",
+      "status": 200,
+      "elapsed_ms": 1.79,
+      "response": [
+        {
+          "id": "4d64c3d20b34",
+          "ts": "2026-12-03T18:36:42.169+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 8,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.6e-07,
+          "duration_ms": 31
+        },
+        {
+          "id": "53a367b03f13",
+          "ts": "2026-12-03T18:36:40.856+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1646,
+          "cached_tokens": 0,
+          "output_tokens": 32,
+          "cost_usd": 0.004435,
+          "duration_ms": 1280
+        },
+        {
+          "id": "6a7f4194f92f",
+          "ts": "2026-12-03T18:36:40.808+00:00",
+          "model": "text-embedding-fake",
+          "task": "embed",
+          "status": 200,
+          "input_tokens": 8,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 1.6e-07,
+          "duration_ms": 31
+        }
+      ]
+    }
+  ],
+  "capture_status": "completed",
+  "finished_at_utc": "2026-12-03T18:36:42.374216+00:00"
+}

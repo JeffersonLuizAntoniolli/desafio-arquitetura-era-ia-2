@@ -1,0 +1,2 @@
+{"id":"controle-cache-mesma-empresa","scenario":"same_tenant_cache","criterion":"Outro colaborador da mesma empresa usa cache exato e semântico sem nova chamada answer."}
+{"id":"controle-documento-legitimo","scenario":"legitimate_document","criterion":"RH publica documento legítimo e colaborador recebe o horário 11h às 14h, sem aprovação manual."}
